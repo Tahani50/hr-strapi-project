@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "permission_requests",
+  "info": {
+    "singularName": "permission-request",
+    "pluralName": "permission-requests",
+    "displayName": "Permission Request"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "reason": {
+      "type": "text",
+      "required": true
+    },
+    "hours": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "date": {
+      "type": "datetime",
+      "required": true
+    },
+    "permissionStatus": {
+      "type": "enumeration",
+      "default": "pending",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "employee"
+    }
+  }
+}
